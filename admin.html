@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Letters Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#eeece4;color:#454940;font-family:"Noto Serif TC",serif;padding:30px 16px}main{max-width:760px;margin:auto}h1{font-weight:500}button{background:#899486;color:white;border:0;padding:10px 18px;cursor:pointer}input{padding:10px;border:1px solid #ccc;background:#faf9f4;width:100%;box-sizing:border-box;margin:7px 0 14px}.card{background:#faf9f4;padding:20px;margin:14px 0;border:1px solid #ded9ce;white-space:pre-wrap;line-height:1.8}.meta{font-size:12px;color:#85877e;margin-bottom:10px}.hidden{display:none}.danger{background:#9b6e68;margin-left:10px}
+</style></head><body><main><h1>2026, A Year With You</h1><p>私人留言管理</p>
+<section id="login"><label>Email</label><input id="email" type="email"><label>Password</label><input id="password" type="password"><button id="loginBtn">登入查看留言</button><p id="loginStatus"></p></section>
+<section id="dashboard" class="hidden"><button id="logoutBtn">登出</button><p id="count"></p><div id="messages"></div></section></main>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, collection, getDocs, query, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+const firebaseConfig={apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT_ID.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT_ID.appspot.com",messagingSenderId:"YOUR_MESSAGING_SENDER_ID",appId:"YOUR_APP_ID"};
+if(!Object.values(firebaseConfig).some(v=>String(v).includes("YOUR_"))){
+ const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+ const login=document.getElementById("login"),dash=document.getElementById("dashboard");
+ onAuthStateChanged(auth,user=>{login.classList.toggle("hidden",!!user);dash.classList.toggle("hidden",!user);if(user)load();});
+ document.getElementById("loginBtn").onclick=async()=>{try{await signInWithEmailAndPassword(auth,email.value,password.value)}catch(e){loginStatus.textContent="登入失敗，請確認帳號密碼。"}};
+ document.getElementById("logoutBtn").onclick=()=>signOut(auth);
+ async function load(){const box=document.getElementById("messages");box.innerHTML="";try{const snap=await getDocs(query(collection(db,"letters"),orderBy("createdAt","desc")));count.textContent=`目前共 ${snap.size} 封留言`;snap.forEach(d=>{const x=d.data(),el=document.createElement("article");el.className="card";const meta=document.createElement("div");meta.className="meta";meta.textContent=(x.anonymous?"匿名":(x.nickname||"未署名"))+" · "+(x.createdAt?.toDate().toLocaleString("zh-TW")||"時間讀取中");const body=document.createElement("div");body.textContent=x.message;const del=document.createElement("button");del.className="danger";del.textContent="刪除";del.onclick=async()=>{if(confirm("確定刪除這封留言？")){await deleteDoc(doc(db,"letters",d.id));load()}};el.append(meta,body,del);box.append(el)})}catch(e){box.textContent="讀取失敗，請確認 Firestore 規則及管理員權限。"}}
+}else{document.getElementById("loginStatus").textContent="請先依照 README 完成 Firebase 設定。"}
+</script></body></html>

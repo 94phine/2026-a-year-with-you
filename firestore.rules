@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner() {
+      return request.auth != null && request.auth.uid == "REPLACE_WITH_YOUR_ADMIN_UID";
+    }
+    match /letters/{letterId} {
+      // 訪客只能新增留言，不能讀取、修改或刪除任何留言。
+      allow create: if
+        request.resource.data.keys().hasOnly(['nickname', 'message', 'anonymous', 'createdAt']) &&
+        request.resource.data.message is string &&
+        request.resource.data.message.size() > 0 &&
+        request.resource.data.message.size() <= 10000 &&
+        request.resource.data.nickname is string &&
+        request.resource.data.nickname.size() <= 60 &&
+        request.resource.data.anonymous is bool;
+      allow read, delete: if isOwner();
+      allow update: if false;
+    }
+  }
+}
