@@ -38,7 +38,92 @@ input:focus,textarea:focus{border-color:#899486}
 .status{min-height:28px;text-align:center;margin-top:18px;font-size:13px;color:#778273;line-height:1.8}
 .footer{text-align:center;margin:65px 0 0;color:#929287;font:10px "DM Sans",sans-serif;letter-spacing:.2em}
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden}
-@media(max-width:600px){main{padding:28px 17px 65px}.hero{padding:54px 0 25px}.album{min-height:0;gap:12px;padding:8px 4px 18px;margin-bottom:54px}.polaroid{padding:6px 6px 23px}.polaroid img{height:125px}.polaroid:nth-child(2) img{height:145px}.polaroid:nth-child(3) img{height:112px}.polaroid:nth-child(5) img{height:135px}.scripture{margin-bottom:62px;padding:35px 12px}.letter{padding:30px 22px}.letter:after{inset:7px}.letter h2{font-size:22px}}
+@media(max-width:600px){
+
+  main{
+    padding:28px 17px 65px;
+  }
+
+  .hero{
+    padding:54px 0 25px;
+  }
+
+  /* 手機版照片改成兩欄正方形相冊 */
+  .album{
+    min-height:0;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:25px 17px;
+    padding:15px 8px 25px;
+    margin-bottom:54px;
+    align-items:start;
+  }
+
+  /* 拍立得相框 */
+  .polaroid{
+    padding:7px 7px 25px;
+    width:100%;
+    transform:rotate(-2deg);
+  }
+
+  .polaroid:nth-child(2){
+    transform:rotate(2deg);
+  }
+
+  .polaroid:nth-child(3){
+    transform:rotate(1deg);
+  }
+
+  .polaroid:nth-child(4){
+    transform:rotate(-2deg);
+  }
+
+  .polaroid:nth-child(5){
+    transform:rotate(-1deg);
+  }
+
+  .polaroid:nth-child(6){
+    transform:rotate(2deg);
+  }
+
+  /* 所有照片固定為 1:1 */
+  .polaroid img,
+  .polaroid:nth-child(2) img,
+  .polaroid:nth-child(3) img,
+  .polaroid:nth-child(5) img{
+    display:block;
+    width:100%;
+    height:auto;
+    aspect-ratio:1 / 1;
+    object-fit:cover;
+  }
+
+  /* 紙膠帶 */
+  .tape{
+    width:55px;
+    height:16px;
+    left:calc(50% - 27.5px);
+    top:-7px;
+  }
+
+  .scripture{
+    margin-bottom:62px;
+    padding:35px 12px;
+  }
+
+  .letter{
+    padding:30px 22px;
+  }
+
+  .letter:after{
+    inset:7px;
+  }
+
+  .letter h2{
+    font-size:22px;
+  }
+
+}
 </style>
 </head>
 <body>
