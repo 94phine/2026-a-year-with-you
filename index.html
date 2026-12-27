@@ -63,6 +63,9 @@ input:focus,textarea:focus{border-color:#899486}
   .polaroid{
     padding:7px 7px 25px;
     width:100%;
+    min-width:0;
+    margin:0;
+}
     transform:rotate(-2deg);
   }
 
@@ -87,13 +90,16 @@ input:focus,textarea:focus{border-color:#899486}
   }
 
   /* 所有照片固定為 1:1 */
-.polaroid img{
+  .polaroid img,
+  .polaroid:nth-child(2) img,
+  .polaroid:nth-child(3) img,
+  .polaroid:nth-child(5) img{
     display:block;
     width:100%;
     height:auto;
     aspect-ratio:1 / 1;
     object-fit:cover;
-}
+  }
 
   /* 紙膠帶 */
   .tape{
@@ -132,8 +138,6 @@ input:focus,textarea:focus{border-color:#899486}
   </header>
 
   <section class="album" aria-label="2026 photo memories">
-    <figure class="polaroid"><span class="tape"></span><img src="assets/memory-1.jpg" alt="2026生活照片"></figure>
-    <figure class="polaroid"><span class="tape"></span><img src="assets/memory-2.jpg" alt="2026生活照片"></figure>
     <figure class="polaroid"><span class="tape"></span><img src="assets/memory-3.jpg" alt="2026生活照片"></figure>
     <figure class="polaroid"><span class="tape"></span><img src="assets/memory-4.jpg" alt="2026生活照片"></figure>
     <figure class="polaroid"><span class="tape"></span><img src="assets/memory-5.jpg" alt="2026生活照片"></figure>
