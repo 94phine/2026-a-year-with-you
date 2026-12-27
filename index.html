@@ -169,16 +169,18 @@ input:focus,textarea:focus{border-color:#899486}
 </main>
 
 <script type="module">
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-// 依照 README 的步驟建立 Firebase 專案後，將下方設定換成自己的 Firebase Web App 設定。
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
-// Your web app's Firebase configuration
+
+// Firebase 設定
 const firebaseConfig = {
   apiKey: "AIzaSyAP5an1yU-ruKf9ILLG29AZ5WGsdBXBJOo",
   authDomain: "a-year-with-you.firebaseapp.com",
@@ -188,44 +190,94 @@ const firebaseConfig = {
   appId: "1:49907333892:web:fda826a7e06a238bf6ee51"
 };
 
-// Initialize Firebase
+
+// 初始化 Firebase（只需要一次）
 const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+// 取得網頁元素
 const form = document.getElementById("messageForm");
 const statusBox = document.getElementById("status");
 const sendButton = document.getElementById("sendButton");
-const configReady = !Object.values(firebaseConfig).some(v => String(v).includes("YOUR_"));
 
-if (configReady) {
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    const message = document.getElementById("message").value.trim();
-    const isAnonymous = document.getElementById("anonymous").checked;
-    const nickname = isAnonymous ? "" : document.getElementById("nickname").value.trim();
-    if (document.getElementById("website").value) return;
-    if (!message) { statusBox.textContent = "想說的話還是要寫一點點喔。"; return; }
-    sendButton.disabled = true;
-    statusBox.textContent = "正在把這份心意寄出去……";
-    try {
-      await addDoc(collection(db, "letters"), {
-        nickname, message, anonymous: isAnonymous,
-        createdAt: serverTimestamp()
-      });
-      form.reset();
-      statusBox.textContent = "謝謝你，讓我的 2026 多了一份值得珍藏的回憶。 ♡";
-      statusBox.classList.add("sent");
-    } catch (err) {
-      console.error(err);
-      statusBox.textContent = "寄送時遇到一點問題，請稍後再試一次。";
-    } finally { sendButton.disabled = false; }
-  });
-} else {
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    statusBox.textContent = "網站資料庫尚未完成設定，請先依照 README 完成 Firebase 設定。";
-  });
-}
+
+// 送出留言
+form.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  const message = document.getElementById("message").value.trim();
+
+  const isAnonymous = document.getElementById("anonymous").checked;
+
+  const nickname = isAnonymous
+    ? ""
+    : document.getElementById("nickname").value.trim();
+
+
+  // 防止機器人垃圾留言
+  if (document.getElementById("website").value) return;
+
+
+  // 檢查留言
+  if (!message) {
+    statusBox.textContent = "想說的話還是要寫一點點喔。";
+    return;
+  }
+
+
+  // 按鈕進入傳送狀態
+  sendButton.disabled = true;
+
+  statusBox.textContent = "正在把這份心意寄出去……";
+
+
+  try {
+
+    // 寫入 Firestore
+    const docRef = await addDoc(collection(db, "letters"), {
+
+      nickname: nickname,
+
+      message: message,
+
+      anonymous: isAnonymous,
+
+      createdAt: serverTimestamp()
+
+    });
+
+
+    console.log("留言成功，文件 ID：", docRef.id);
+
+
+    // 清空表單
+    form.reset();
+
+
+    // 顯示成功訊息
+    statusBox.textContent =
+      "謝謝你，讓我的 2026 多了一份值得珍藏的回憶。 ♡";
+
+    statusBox.classList.add("sent");
+
+
+  } catch (error) {
+
+    console.error("Firebase 錯誤：", error);
+
+    statusBox.textContent =
+      "寄送失敗：" + error.message;
+
+  } finally {
+
+    sendButton.disabled = false;
+
+  }
+
+});
+
 </script>
 </body>
 </html>
