@@ -1,4 +1,5 @@
 <!doctype html>
+
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
@@ -38,96 +39,156 @@ input:focus,textarea:focus{border-color:#899486}
 .status{min-height:28px;text-align:center;margin-top:18px;font-size:13px;color:#778273;line-height:1.8}
 .footer{text-align:center;margin:65px 0 0;color:#929287;font:10px "DM Sans",sans-serif;letter-spacing:.2em}
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden}
+
+/* 留言成功後的隨機明信片 */
+.postcard-overlay{
+position:fixed;
+inset:0;
+z-index:20;
+display:none;
+align-items:center;
+justify-content:center;
+padding:24px;
+background:rgba(48,49,43,.48);
+backdrop-filter:blur(5px);
+}
+.postcard-overlay.show{
+display:flex;
+animation:postcardFadeIn .35s ease;
+}
+.postcard{
+width:min(290px,82vw);
+padding:18px 18px 22px;
+background:#faf9f4;
+box-shadow:0 18px 55px #29282045;
+transform:rotate(-2deg);
+animation:postcardCardIn .5s ease both;
+text-align:center;
+}
+.postcard-message{
+padding:3px 5px 17px;
+color:#62685d;
+font-family:"Noto Serif TC",serif;
+font-size:14px;
+line-height:1.9;
+letter-spacing:.04em;
+}
+.postcard img{
+display:block;
+width:100%;
+aspect-ratio:3 / 4;
+object-fit:cover;
+filter:saturate(.82) contrast(.97);
+}
+.postcard-close{
+display:block;
+margin:20px auto 0;
+border:0;
+background:transparent;
+color:#898b80;
+font:11px "DM Sans",sans-serif;
+letter-spacing:.16em;
+cursor:pointer;
+}
+@keyframes postcardFadeIn{
+from{opacity:0}
+to{opacity:1}
+}
+@keyframes postcardCardIn{
+from{opacity:0;transform:translateY(18px) rotate(2deg)}
+to{opacity:1;transform:translateY(0) rotate(-2deg)}
+}
+
 @media(max-width:600px){
 
-  main{
-    padding:28px 17px 65px;
-  }
-
-  .hero{
-    padding:54px 0 25px;
-  }
-
-  /* 手機版照片改成兩欄正方形相冊 */
-  .album{
-    min-height:0;
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:25px 17px;
-    padding:15px 8px 25px;
-    margin-bottom:54px;
-    align-items:start;
-  }
-
-  /* 拍立得相框 */
-  .polaroid{
-    padding:7px 7px 25px;
-    width:100%;
-    min-width:0;
-    margin:0;
+main{
+padding:28px 17px 65px;
 }
-    transform:rotate(-2deg);
-  }
 
-  .polaroid:nth-child(2){
-    transform:rotate(2deg);
-  }
+.hero{
+padding:54px 0 25px;
+}
 
-  .polaroid:nth-child(3){
-    transform:rotate(1deg);
-  }
+/* 手機版照片改成兩欄正方形相冊 */
+.album{
+min-height:0;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:25px 17px;
+padding:15px 8px 25px;
+margin-bottom:54px;
+align-items:start;
+}
 
-  .polaroid:nth-child(4){
-    transform:rotate(-2deg);
-  }
+/* 拍立得相框 */
+.polaroid{
+padding:7px 7px 25px;
+width:100%;
+min-width:0;
+margin:0;
+transform:rotate(-2deg);
+}
 
-  .polaroid:nth-child(5){
-    transform:rotate(-1deg);
-  }
+.polaroid:nth-child(2){
+transform:rotate(2deg);
+}
 
-  .polaroid:nth-child(6){
-    transform:rotate(2deg);
-  }
+.polaroid:nth-child(3){
+transform:rotate(1deg);
+}
 
-  /* 所有照片固定為 1:1 */
-  .polaroid img,
-  .polaroid:nth-child(2) img,
-  .polaroid:nth-child(3) img,
-  .polaroid:nth-child(5) img{
-    display:block;
-    width:100%;
-    height:auto;
-    aspect-ratio:1 / 1;
-    object-fit:cover;
-  }
+.polaroid:nth-child(4){
+transform:rotate(-2deg);
+}
 
-  /* 紙膠帶 */
-  .tape{
-    width:55px;
-    height:16px;
-    left:calc(50% - 27.5px);
-    top:-7px;
-  }
+.polaroid:nth-child(5){
+transform:rotate(-1deg);
+}
 
-  .scripture{
-    margin-bottom:62px;
-    padding:35px 12px;
-  }
+.polaroid:nth-child(6){
+transform:rotate(2deg);
+}
 
-  .letter{
-    padding:30px 22px;
-  }
+/* 所有照片固定為 1:1 */
+.polaroid img,
+.polaroid:nth-child(2) img,
+.polaroid:nth-child(3) img,
+.polaroid:nth-child(5) img{
+display:block;
+width:100%;
+height:auto;
+aspect-ratio:1 / 1;
+object-fit:cover;
+}
 
-  .letter:after{
-    inset:7px;
-  }
+/* 紙膠帶 */
+.tape{
+width:55px;
+height:16px;
+left:calc(50% - 27.5px);
+top:-7px;
+}
 
-  .letter h2{
-    font-size:22px;
-  }
+.scripture{
+margin-bottom:62px;
+padding:35px 12px;
+}
+
+.letter{
+padding:30px 22px;
+}
+
+.letter:after{
+inset:7px;
+}
+
+.letter h2{
+font-size:22px;
+}
 
 }
 </style>
+
 </head>
 <body>
 <main>
@@ -169,6 +230,20 @@ input:focus,textarea:focus{border-color:#899486}
   <footer class="footer">A YEAR TO REMEMBER · 2026</footer>
 </main>
 
+<!-- 留言成功後顯示的隨機明信片 -->
+
+<div class="postcard-overlay" id="postcardOverlay">
+  <div class="postcard" role="dialog" aria-modal="true" aria-label="留言成功感謝卡">
+    <div class="postcard-message">
+      謝謝你，<br>
+      讓我的 2026 多了一份<br>
+      值得珍藏的回憶。 ♡
+    </div>
+    <img id="postcardImage" src="" alt="一份來自2026的回憶">
+    <button class="postcard-close" id="postcardClose" type="button">CLOSE ✳</button>
+  </div>
+</div>
+
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
@@ -201,6 +276,38 @@ const db = getFirestore(app);
 const form = document.getElementById("messageForm");
 const statusBox = document.getElementById("status");
 const sendButton = document.getElementById("sendButton");
+
+// 隨機明信片照片：memory-01.jpg 至 memory-20.jpg
+const postcardOverlay = document.getElementById("postcardOverlay");
+const postcardImage = document.getElementById("postcardImage");
+const postcardClose = document.getElementById("postcardClose");
+
+const postcardPhotos = Array.from(
+  { length: 20 },
+  (_, i) => `assets/memory-${String(i + 1).padStart(2, "0")}.jpg`
+);
+
+function showPostcard() {
+  const randomPhoto =
+    postcardPhotos[Math.floor(Math.random() * postcardPhotos.length)];
+
+  postcardImage.src = randomPhoto;
+  postcardOverlay.classList.add("show");
+  document.body.style.overflow = "hidden";
+}
+
+function closePostcard() {
+  postcardOverlay.classList.remove("show");
+  document.body.style.overflow = "";
+}
+
+postcardClose.addEventListener("click", closePostcard);
+
+postcardOverlay.addEventListener("click", (event) => {
+  if (event.target === postcardOverlay) {
+    closePostcard();
+  }
+});
 
 
 // 送出留言
@@ -257,11 +364,11 @@ form.addEventListener("submit", async (event) => {
     form.reset();
 
 
-    // 顯示成功訊息
-    statusBox.textContent =
-      "謝謝你，讓我的 2026 多了一份值得珍藏的回憶。 ♡";
+    // Firebase 寫入成功後，顯示隨機明信片
+    statusBox.textContent = "";
+    statusBox.classList.remove("sent");
 
-    statusBox.classList.add("sent");
+    showPostcard();
 
 
   } catch (error) {
@@ -280,5 +387,6 @@ form.addEventListener("submit", async (event) => {
 });
 
 </script>
+
 </body>
 </html>
